@@ -1,11 +1,8 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
-	import { formatDate } from '$lib/portfolio';
+	import { resolve } from '$app/paths';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-
-	const updated = $derived(formatDate(data.meta.updated));
 
 	function externalHref(href: string) {
 		return { href };
@@ -24,11 +21,6 @@
 		<a href={resolve('/portfolio')} class="back-link">
 			<span aria-hidden="true">◀</span> Portfolio
 		</a>
-		<p class="byline">
-			Aryan Srivastava
-			<span aria-hidden="true">·</span>
-			<a href={asset('/documents/resume.pdf')} target="_blank" rel="noopener noreferrer">Resume</a>
-		</p>
 	</div>
 
 	<header class="project-header">
@@ -36,9 +28,6 @@
 		<p class="summary">{data.meta.description}</p>
 
 		<div class="meta">
-			{#if updated}
-				<span>Last updated <time datetime={data.meta.updated}>{updated}</time></span>
-			{/if}
 			{#if data.meta.tags && data.meta.tags.length > 0}
 				<ul class="tags" aria-label="Tags">
 					{#each data.meta.tags as tag (tag)}
@@ -123,21 +112,6 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 0.5rem 1rem;
-	}
-
-	.byline {
-		margin: 0;
-		font-size: 0.8rem;
-		color: var(--color-text-muted);
-	}
-
-	.byline a {
-		color: var(--color-text-muted);
-		text-shadow: none;
-	}
-
-	.byline a:hover {
-		color: var(--color-accent-bright);
 	}
 
 	.back-link {

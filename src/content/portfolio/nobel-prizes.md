@@ -8,7 +8,7 @@ tags:
   - Data Visualization
 published: true
 liveUrl: https://nobel-prizes.devdatalab.org/
-order: 3
+order: 4
 category: research
 cover: /images/portfolio/nobel-prizes/scatter.webp
 coverAlt: A scatterplot of every Nobel Prize in physics, chemistry, medicine and economics from 1901 to 2023, with prize year on the x-axis and the laureate's father's income rank on the y-axis; most points cluster near the top.

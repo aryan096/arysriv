@@ -13,7 +13,7 @@
 
 	let bangaloreTime = $state('--:--');
 
-	const greeting = 'hello there!';
+	const greeting = 'Hello there!';
 	const greetingSeenKey = 'home-greeting-typed';
 	let typed = $state('');
 
@@ -87,18 +87,16 @@
 		</h1>
 
 		<p class="tagline role lead">
-			&gt; data scientist @
+			&gt; Data scientist @
 			<a href="https://devdatalab.org" target="_blank" rel="noopener noreferrer"
 				>Development Data Lab</a
 			>
 		</p>
 
 		<p class="tagline role interests">
-			&gt; I study how digital systems shape what people know and trust, and build tools that let
-			people produce and question evidence.
+			&gt; I study the relationship between digital systems and public institutions, and build
+			things that help people produce evidence towards better public policy.
 		</p>
-
-		<p class="tagline role chess">&gt; favorite chess opening: the French Defense</p>
 
 		<p class="tagline role greeting">
 			<span class="sr-only">{greeting}</span>
@@ -435,12 +433,8 @@
 			margin-top: 1.5rem;
 		}
 
-		.tagline.chess,
 		.tagline.greeting {
 			order: 2;
-		}
-
-		.tagline.chess {
 			margin-top: 1.5rem;
 		}
 

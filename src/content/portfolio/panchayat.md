@@ -8,7 +8,7 @@ tags:
   - Geospatial
   - Python
 published: true
-order: 4
+order: 6
 category: research
 cover: /images/portfolio/panchayat/village-map.webp
 coverAlt: A dot map of Uttar Pradesh made of 55,800 points, one for each geocoded gram panchayat, tracing the outline of the state.

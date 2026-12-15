@@ -42,18 +42,6 @@
 	<header class="guide-header">
 		<p class="byline">Aryan Srivastava</p>
 		<h1>Portfolio</h1>
-		<p class="intro">
-			I study how digital systems shape what people know and trust, and I build the infrastructure
-			and interfaces that let people produce and question evidence.
-		</p>
-		<p class="intro secondary">
-			That runs from an <a href={resolve('/portfolio/youtube-dislikes-thesis')}>experiment on YouTube's dislike button</a>,
-			to open data on <a href={resolve('/portfolio/panchayat')}>village elections</a>,
-			<a href={resolve('/portfolio/urban-growth-center')}>10,000 cities</a> and
-			<a href={resolve('/portfolio/pc51')}>India's historical census</a>, to
-			<a href={resolve('/portfolio/nobel-prizes')}>a research paper readers can interrogate</a>.
-			I'm a data scientist at Development Data Lab.
-		</p>
 		<div class="header-actions">
 			<a class="resume-link" href={asset('/documents/resume.pdf')} target="_blank" rel="noopener noreferrer"
 				>Resume <span aria-hidden="true">↗</span></a
@@ -87,9 +75,6 @@
 							<a href={resolve(`/portfolio/${project.slug}`)} data-entry>{project.title}</a>
 						</h3>
 						<p class="listing-description">{project.description}</p>
-						{#if project.role}
-							<p class="listing-role"><span>Role</span> {project.role}</p>
-						{/if}
 						{#if project.tags && project.tags.length > 0}
 							<ul class="tags" aria-label="Tags">
 								{#each project.tags as tag (tag)}
@@ -132,7 +117,7 @@
 				<span class="section-index" aria-hidden="true">02</span> Creative experiments
 			</h2>
 			<p class="section-note">
-				Things I build to explore an idea: simulations, procedural tools and games.
+				Random things I have built recently for fun.
 			</p>
 
 			<ul class="cards">
@@ -217,24 +202,6 @@
 			3px 3px 0 #2a2721;
 	}
 
-	.intro {
-		margin: 1rem 0 0;
-		max-width: 62ch;
-		line-height: 1.7;
-		color: var(--color-text);
-	}
-
-	.intro.secondary {
-		margin-top: 0.6rem;
-		font-size: 0.875rem;
-		color: var(--color-text-muted);
-	}
-
-	.intro.secondary a {
-		color: var(--color-text);
-		text-shadow: none;
-	}
-
 	.header-actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -307,8 +274,8 @@
 	}
 
 	.experiments .section-index {
-		color: var(--color-amber);
-		text-shadow: 0 0 6px color-mix(in srgb, var(--color-amber) 60%, transparent);
+		color: var(--exp);
+		text-shadow: none;
 	}
 
 	.section-note {
@@ -444,27 +411,6 @@
 		max-width: 60ch;
 	}
 
-	.listing-role {
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		overflow: hidden;
-		margin: 0.45rem 0 0;
-		font-size: 0.8rem;
-		line-height: 1.55;
-		color: var(--color-text);
-		max-width: 60ch;
-	}
-
-	.listing-role span {
-		margin-right: 0.35rem;
-		font-size: 0.68rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--color-blue);
-	}
-
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
@@ -550,6 +496,8 @@
 	/* ---------- Creative experiments: cartridge cards ---------- */
 
 	.experiments {
+		/* Quiet, warm grey so the cards sit with the rest of the page */
+		--exp: #bfb6a2;
 		margin-top: 3.25rem;
 	}
 
@@ -563,14 +511,14 @@
 	}
 
 	.card {
-		--amber-dim: color-mix(in srgb, var(--color-amber) 45%, #2a2721);
+		--exp-dim: color-mix(in srgb, var(--exp) 30%, #2a2721);
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		border: 2px solid var(--amber-dim);
+		border: 2px solid var(--exp-dim);
 		border-radius: 4px;
 		background: var(--color-bg-secondary);
-		box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-amber) 22%, transparent);
+		box-shadow: 4px 4px 0 color-mix(in srgb, var(--exp) 12%, transparent);
 		transition:
 			transform 0.1s steps(2),
 			box-shadow 0.1s steps(2),
@@ -580,12 +528,12 @@
 	.card:hover,
 	.card:focus-within {
 		transform: translate(-2px, -2px);
-		border-color: var(--color-amber);
-		box-shadow: 6px 6px 0 color-mix(in srgb, var(--color-amber) 30%, transparent);
+		border-color: var(--exp);
+		box-shadow: 6px 6px 0 color-mix(in srgb, var(--exp) 18%, transparent);
 	}
 
 	.card:has(.card-title a:focus-visible) {
-		outline: 2px solid var(--color-amber);
+		outline: 2px solid var(--exp);
 		outline-offset: 3px;
 	}
 
@@ -593,7 +541,7 @@
 		position: relative;
 		aspect-ratio: 16 / 10;
 		overflow: hidden;
-		border-bottom: 2px solid var(--amber-dim);
+		border-bottom: 2px solid var(--exp-dim);
 		background: #000;
 	}
 
@@ -624,7 +572,7 @@
 		font-size: 0.95rem;
 		letter-spacing: 0.08em;
 		color: #120d03;
-		background: var(--color-amber);
+		background: var(--exp);
 		border-radius: 2px;
 	}
 
@@ -642,9 +590,9 @@
 	}
 
 	.card-title a {
-		color: var(--color-amber);
+		color: var(--exp);
 		text-decoration: none;
-		text-shadow: 0 0 6px color-mix(in srgb, var(--color-amber) 50%, transparent);
+		text-shadow: none;
 	}
 
 	.card-title a:hover {
@@ -677,7 +625,7 @@
 		padding: 0;
 		list-style: none;
 		font-size: 0.68rem;
-		color: color-mix(in srgb, var(--color-amber) 55%, var(--color-text-muted));
+		color: color-mix(in srgb, var(--exp) 55%, var(--color-text-muted));
 	}
 
 	.card-tags li::before {
@@ -699,28 +647,28 @@
 		text-align: center;
 		font-size: 0.75rem;
 		font-weight: 600;
-		color: var(--color-amber);
+		color: var(--exp);
 		text-decoration: none;
 		text-shadow: none;
-		border: 1px solid var(--amber-dim);
+		border: 1px solid var(--exp-dim);
 		border-radius: 3px;
 	}
 
 	.card-button:hover {
-		color: var(--color-amber);
-		border-color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
+		color: var(--exp);
+		border-color: var(--exp);
+		background: color-mix(in srgb, var(--exp) 12%, transparent);
 	}
 
 	.card-button.primary {
 		color: #120d03;
-		background: var(--color-amber);
-		border-color: var(--color-amber);
+		background: var(--exp);
+		border-color: var(--exp);
 	}
 
 	.card-button.primary:hover {
 		color: #120d03;
-		background: color-mix(in srgb, var(--color-amber) 80%, white);
+		background: color-mix(in srgb, var(--exp) 80%, white);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

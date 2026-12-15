@@ -8,7 +8,7 @@ tags:
   - Experiment Design
   - Political Communication
 published: true
-order: 1
+order: 5
 category: research
 cover: /images/portfolio/thesis/survey-with-dislikes.webp
 coverAlt: Survey screen showing two mock YouTube listings, a Newsmax video and a John Oliver video, each with view counts and a green and red like/dislike bar, beside a five-point political bias scale.
@@ -20,6 +20,8 @@ links:
   - label: Read the thesis (PDF)
     href: /documents/srivastava-honors-thesis.pdf
 ---
+
+> **Note:** This work is not peer reviewed and likely contains errors. It documents work I did during my senior year at Brown.
 
 _Rethinking Low-Level Affordances of Social Media Platforms: The Role of Dislikes in Influencing Credibility Judgments of Political Content on YouTube_
 

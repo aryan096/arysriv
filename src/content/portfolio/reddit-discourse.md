@@ -7,7 +7,7 @@ tags:
   - NLP
   - Cognitive Science
 published: true
-order: 6
+order: 7
 category: research
 cover: /images/portfolio/reddit/specific-clauses.webp
 coverAlt: A line chart of the monthly proportion of specific clauses in Reddit marijuana discussions, rising from about 0.35 to 0.37 in 2008 to around 0.40 to 0.41 from 2014 onward.

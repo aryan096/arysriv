@@ -6,14 +6,14 @@ tags:
   - Data Platform
   - Archive
   - Web Development
-published: false
+published: true
 liveUrl: https://census.devdatalab.org/district-handbooks-archive/
-order: 4
+order: 2
 category: research
 cover: /images/portfolio/district-handbooks-archive/explore-1951.webp
 coverAlt: The archive's Explore view for the 1951 Census, with a list of states on the left and a map of India on the right, coloured by whether each district's handbook is complete, partial or missing.
 coverCaption: "Explore view for 1951: 309 districts, 260 with no known gaps, 27 with partial gaps and 22 with no handbook found yet. The map makes the holes in the record as visible as what's there."
-role: Grew out of my 1951 Census extraction work, scaled up to every census from 1951 to 2011.
+role: Co-lead, with Arun Ramesh. The archive grew out of my 1951 Census extraction work, scaled up to every census from 1951 to 2011.
 period: Development Data Lab, 2026
 outcome: 2 million pages of District Census Handbooks, published by Development Data Lab.
 ---
@@ -26,7 +26,7 @@ outcome: 2 million pages of District Census Handbooks, published by Development 
 
 District Census Handbooks record the population, literacy, work and amenities of every village and town in India. Extracted and linked, they would make it possible to study how India's villages and towns have changed over six decades. But no complete collection existed, and many books, Parts and Volumes are still missing. Development Data Lab's goal is to extract their tables, harmonise the measures and link places across censuses back to 1951, connecting them to the 1991–2011 data in the [SHRUG](https://www.devdatalab.org/shrug).
 
-The archive is the first step: one place that brings the handbooks from every census together.
+The archive is the first step: one place that brings the handbooks from every census together. Arun Ramesh and I lead it at Development Data Lab, with Ayesha Ahmed, Taha Ibrahim Siddiqui, Hari Krishna Vetharenian and Rohit Joseph.
 
 ## Designed around the gaps
 
