@@ -58,7 +58,7 @@
 				{/if}
 				{#if data.meta.period}
 					<div>
-						<dt>When</dt>
+						<dt>Context</dt>
 						<dd>{data.meta.period}</dd>
 					</div>
 				{/if}

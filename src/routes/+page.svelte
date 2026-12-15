@@ -94,8 +94,8 @@
 		</p>
 
 		<p class="tagline role interests">
-			&gt; I research how interface design shapes the way people judge and trust information, and
-			build public data tools for development research.
+			&gt; I study how digital systems shape what people know and trust, and build tools that let
+			people produce and question evidence.
 		</p>
 
 		<p class="tagline role chess">&gt; favorite chess opening: the French Defense</p>

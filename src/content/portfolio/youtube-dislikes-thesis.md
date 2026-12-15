@@ -8,12 +8,12 @@ tags:
   - Experiment Design
   - Political Communication
 published: true
-order: 2
+order: 1
 category: research
 cover: /images/portfolio/thesis/survey-with-dislikes.webp
 coverAlt: Survey screen showing two mock YouTube listings, a Newsmax video and a John Oliver video, each with view counts and a green and red like/dislike bar, beside a five-point political bias scale.
 coverCaption: "The experiment's interface. Participants rated each video's trustworthiness and political bias from the listing alone. Thumbnails are flat colour blocks, so the only cues are the title, channel, views and, in this condition, the like/dislike bar."
-role: Sole author. Designed the study, built the survey interface, ran it on MTurk and analysed the data. Advised by Prof. Chen Sun (Computer Science) and Prof. Steven Sloman (Cognitive Science).
+role: Sole author. Designed the study, built the survey interface, ran it on MTurk and analysed the data. Advised by Prof. Chen Sun (Computer Science) and Prof. Steven Sloman (Cognitive Science), and mentored by Babak Hemmatian and Aarushi Kalra.
 period: 2022 · Brown University
 outcome: Honors thesis for the B.S. in Computer Science. Showed that dislike counts measurably shift trust and bias ratings, differently for each political group.
 links:

@@ -43,8 +43,16 @@
 		<p class="byline">Aryan Srivastava</p>
 		<h1>Portfolio</h1>
 		<p class="intro">
-			I build research tools and public data infrastructure at Development Data Lab, and study how
-			the design of digital interfaces shapes the way people judge and reason with information.
+			I study how digital systems shape what people know and trust, and I build the infrastructure
+			and interfaces that let people produce and question evidence.
+		</p>
+		<p class="intro secondary">
+			That runs from an <a href={resolve('/portfolio/youtube-dislikes-thesis')}>experiment on YouTube's dislike button</a>,
+			to open data on <a href={resolve('/portfolio/panchayat')}>village elections</a>,
+			<a href={resolve('/portfolio/urban-growth-center')}>10,000 cities</a> and
+			<a href={resolve('/portfolio/pc51')}>India's historical census</a>, to
+			<a href={resolve('/portfolio/nobel-prizes')}>a research paper readers can interrogate</a>.
+			I'm a data scientist at Development Data Lab.
 		</p>
 		<div class="header-actions">
 			<a class="resume-link" href={asset('/documents/resume.pdf')} target="_blank" rel="noopener noreferrer"
@@ -214,6 +222,17 @@
 		max-width: 62ch;
 		line-height: 1.7;
 		color: var(--color-text);
+	}
+
+	.intro.secondary {
+		margin-top: 0.6rem;
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+	}
+
+	.intro.secondary a {
+		color: var(--color-text);
+		text-shadow: none;
 	}
 
 	.header-actions {
@@ -426,6 +445,11 @@
 	}
 
 	.listing-role {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 		margin: 0.45rem 0 0;
 		font-size: 0.8rem;
 		line-height: 1.55;
