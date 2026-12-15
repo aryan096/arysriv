@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { asset } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 
 	const clockFormat = new Intl.DateTimeFormat('en-GB', {
 		timeZone: 'Asia/Kolkata',
@@ -93,19 +93,27 @@
 			>
 		</p>
 
-		<p class="tagline role">&gt; favorite chess opening: the French Defense</p>
+		<p class="tagline role interests">
+			&gt; I research how interface design shapes the way people judge and trust information, and
+			build public data tools for development research.
+		</p>
+
+		<p class="tagline role chess">&gt; favorite chess opening: the French Defense</p>
 
 		<p class="tagline role greeting">
 			<span class="sr-only">{greeting}</span>
 			<span aria-hidden="true">&gt; {typed}</span>
 		</p>
 
-		<a
-			class="resume-button"
-			href={asset('/documents/resume.pdf')}
-			target="_blank"
-			rel="noopener noreferrer">Resume</a
-		>
+		<div class="home-actions">
+			<a class="home-button primary" href={resolve('/portfolio')}>Portfolio</a>
+			<a
+				class="home-button"
+				href={asset('/documents/resume.pdf')}
+				target="_blank"
+				rel="noopener noreferrer">Resume</a
+			>
+		</div>
 	</div>
 
 	{#if showPortrait}
@@ -219,8 +227,21 @@
 		margin-top: 2rem;
 	}
 
-	.resume-button {
+	.tagline.interests {
+		max-width: 46ch;
+		line-height: 1.5;
+		text-indent: -2ch;
+		padding-left: 2ch;
+	}
+
+	.home-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.1rem;
 		margin-top: 2.25rem;
+	}
+
+	.home-button {
 		display: inline-block;
 		padding: 0.1rem 0.8rem 0.15rem;
 		border: 2px solid var(--color-accent-bright);
@@ -238,16 +259,16 @@
 			box-shadow 0.06s steps(1);
 	}
 
-	.resume-button::before {
+	.home-button::before {
 		content: '[ ';
 	}
 
-	.resume-button::after {
+	.home-button::after {
 		content: ' ]';
 	}
 
-	.resume-button:hover,
-	.resume-button:focus-visible {
+	.home-button:hover,
+	.home-button:focus-visible {
 		background: var(--color-accent-bright);
 		color: var(--color-bg);
 		text-shadow: none;
@@ -256,7 +277,24 @@
 			0 0 10px color-mix(in srgb, var(--color-accent-bright) 60%, transparent);
 	}
 
-	.resume-button:active {
+	/* Portfolio is the main call to action: lit, inverted key */
+	.home-button.primary {
+		background: var(--color-accent-bright);
+		color: var(--color-bg);
+		text-shadow: none;
+		box-shadow:
+			3px 3px 0 var(--color-accent-muted),
+			0 0 14px color-mix(in srgb, var(--color-accent-bright) 45%, transparent);
+	}
+
+	.home-button.primary:hover,
+	.home-button.primary:focus-visible {
+		background: var(--color-bg);
+		color: var(--color-accent-bright);
+		text-shadow: 0 0 6px var(--color-accent-bright);
+	}
+
+	.home-button:active {
 		transform: translate(3px, 3px);
 		box-shadow: 0 0 0 var(--color-accent-muted);
 	}
@@ -324,6 +362,12 @@
 		}
 	}
 
+	@media (max-height: 760px) and (min-width: 769px) {
+		.home-screen {
+			padding-top: 2.75rem;
+		}
+	}
+
 	@media (hover: none) {
 		.hint,
 		.separator:has(+ .hint) {
@@ -333,7 +377,7 @@
 
 	@media (max-width: 768px) {
 		.home-screen {
-			padding: 2.25rem 2rem 4.5rem;
+			padding: 2rem 1.5rem 1.25rem;
 		}
 
 		/* Center vertically; auto margins (not justify-content) so tall content still scrolls from the top */
@@ -379,12 +423,37 @@
 			margin-top: 0.5rem;
 		}
 
+		.tagline.interests {
+			text-indent: 0;
+			padding-left: 0;
+		}
+
+		/* On phones the calls to action come straight after the intro */
+		.home-actions {
+			order: 1;
+			justify-content: center;
+			margin-top: 1.5rem;
+		}
+
+		.tagline.chess,
+		.tagline.greeting {
+			order: 2;
+		}
+
+		.tagline.chess {
+			margin-top: 1.5rem;
+		}
+
 		.role a {
 			white-space: nowrap;
 		}
 
+		/* In the flow, so it never sits on top of scrolled text */
 		.status-bar {
-			width: calc(100% - 2rem);
+			position: static;
+			transform: none;
+			margin: 2rem auto 0;
+			width: 100%;
 			font-size: 10px;
 			gap: 0.25rem 0.5rem;
 			flex-wrap: wrap;

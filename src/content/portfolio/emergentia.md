@@ -1,6 +1,6 @@
 ---
 title: Emergentia
-description: A 2D grid world experiment exploring rule-based emergent behavior inspired by natural phenomena.
+description: A 2D grid world where cell types with simple local rules produce large-scale patterns that resemble natural phenomena.
 updated: "2026-03-28"
 tags:
   - Simulation
@@ -8,19 +8,15 @@ tags:
   - Creative Coding
 published: true
 liveUrl: https://emergentia.arysriv.com/
-order: 7
+order: 2
+category: creative
+cover: /images/portfolio/emergentia/simulation.webp
+coverAlt: The Emergentia simulation after 721 ticks. Dark terrain forms jagged ridges at the bottom of the grid, with water pooling between them and particles drifting through the space above.
+coverCaption: Tick 721. Nothing in the rules mentions ridges or pools. They come from each cell reacting only to its neighbours.
 ---
 
-## Overview
+[Emergentia](https://emergentia.arysriv.com/) is an experiment in getting complex, lifelike behaviour out of small deterministic rules. The world is a 2D grid. Each cell has a type, each type has its own interaction rules, and on every tick each cell updates based only on its neighbours.
 
-[emergentia.arysriv.com](https://emergentia.arysriv.com/) is an experiment in building emergent behavior from simple local rules on a 2D grid. Different cell types interact according to their own rule sets, producing larger system-level patterns that resemble natural processes.
+What interests me is the gap between the rules and what you see. None of them describes a landscape, yet after a few hundred ticks the grid settles into terrain, water and drifting material that look like natural processes. You can run it in real time, step one tick at a time to watch a single interaction, or reset and see how differently the same rules play out.
 
-## What I Did
-
-I built the simulation as a rule-based environment where each cell updates based on neighboring cells and shared interaction logic. The project is a way to explore how complex, lifelike behavior can arise from small deterministic rules operating across a grid world.
-
-## Highlights
-
-- Multiple cell types with distinct interaction rules
-- Emergent large-scale patterns from local updates
-- A sandbox for exploring natural-phenomena-inspired systems
+It's still a work in progress.

@@ -31,6 +31,15 @@ html {
   image-rendering: crisp-edges;
 }
 
+/* The pixelated rendering above is for the chrome only: photos, screenshots
+   and figures must stay sharp when scaled */
+img,
+video,
+iframe,
+canvas {
+  image-rendering: auto;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -127,4 +136,37 @@ h6 {
 .prose :where(img) {
   border-radius: 6px;
   border: 1px solid color-mix(in srgb, var(--color-accent-muted) 60%, transparent);
+}
+
+/* Long-form text reads without the phosphor bloom; headings keep it */
+.prose :where(p, li, td, th, blockquote, figcaption) {
+  text-shadow: none;
+}
+
+.prose :where(a) {
+  text-shadow: none;
+}
+
+.prose :where(img) {
+  width: 100%;
+  height: auto;
+}
+
+.prose :where(figure) {
+  margin: 2rem 0;
+}
+
+.prose :where(figure img) {
+  margin: 0;
+}
+
+.prose :where(figcaption) {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.prose :where(table) {
+  font-size: 0.85rem;
 }

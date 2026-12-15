@@ -176,7 +176,7 @@
 		</div>
 
 		<div class="bezel">
-			<div class="tv-screen">
+			<div class="tv-screen" class:reading={!isFullScreen}>
 				{#if powered}
 				<div class="screen-power" out:powerOff>
 					{#key $page.url.pathname}
@@ -565,6 +565,10 @@
 		height: 100%;
 		padding: 2.5rem 2rem 3rem;
 		overflow-y: auto;
+		overscroll-behavior: contain;
+		-webkit-overflow-scrolling: touch;
+		/* Reading pages: no phosphor bloom on body copy; headings set their own */
+		text-shadow: none;
 		scrollbar-width: thin;
 		scrollbar-color: var(--color-accent-muted) transparent;
 	}
@@ -597,6 +601,18 @@
 				rgba(100, 120, 255, 0.9) 2px 3px
 			),
 			repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+	}
+
+	/* Reading pages: lighter mask and vignette so text and figures stay crisp */
+	.reading .grille {
+		opacity: 0.06;
+	}
+
+	.reading .glass {
+		background: radial-gradient(ellipse 55% 30% at 28% 6%, rgba(255, 255, 255, 0.04), transparent 70%);
+		box-shadow:
+			inset 0 0 24px rgba(0, 0, 0, 0.55),
+			inset 0 0 6px rgba(0, 0, 0, 0.8);
 	}
 
 	/* Underscan corner marks */
@@ -783,7 +799,7 @@
 			flex-direction: column;
 			align-items: stretch;
 			gap: 10px;
-			padding: 10px 0 12px;
+			padding: 8px 0 10px;
 		}
 
 		.buttons {
@@ -794,8 +810,23 @@
 			width: 46px;
 		}
 
+		/* Keep the chrome slim on phones so the screen gets the height */
 		.line .cap {
-			width: 34px;
+			width: 40px;
+			height: 26px;
+		}
+
+		.line .label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.frame-top .label {
+			font-size: 9px;
 		}
 
 		.tv-content {
